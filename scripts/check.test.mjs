@@ -21,19 +21,19 @@ describe("check", () => {
 
   test("an open /admin fails on every path", async () => {
     const { failed } = await run(finchAt(ORIGIN, { team: TEAM, open: true }));
-    assert.equal(failed.length, 9);
+    assert.equal(failed.length, 8);
     assert.ok(failed.every((line) => /OPEN TO EVERYBODY/.test(line)));
   });
 
   test("a refusal by the Worker alone fails too: Access is missing, and the path is the usual reason", async () => {
     const { failed } = await run(finchAt(ORIGIN, { team: TEAM, noAccess: true }));
-    assert.equal(failed.length, 9);
+    assert.equal(failed.length, 8);
     assert.match(failed[0], /Access is not in front/);
   });
 
   test("the login of another team fails, and one that only looks like Access", async () => {
-    assert.equal((await run(finchAt(ORIGIN, { team: "example.cloudflareaccess.com" }))).failures, 9);
-    assert.equal((await run(finchAt(ORIGIN, { team: "cloudflareaccess.com.example" }), { teamDomain: undefined })).failures, 9);
+    assert.equal((await run(finchAt(ORIGIN, { team: "example.cloudflareaccess.com" }))).failures, 8);
+    assert.equal((await run(finchAt(ORIGIN, { team: "cloudflareaccess.com.example" }), { teamDomain: undefined })).failures, 8);
   });
 
   const page = (body, init) => () => new Response(body, init);
@@ -41,6 +41,7 @@ describe("check", () => {
     "a panel file at the root": { "/assets/index-abc123.js": page("x") },
     "the panel's page for a missing file": { "/index.html": page('<div id="root"></div>', { status: 404 }) },
     "metadata of another host": { "/.well-known/oauth-protected-resource/mcp": page('{"resource":"https://other.example/mcp","authorization_servers":["https://other.example"]}') },
+    "an icon behind Access": { "/icons/icon-192.png": page(null, { status: 302, headers: { Location: `https://${TEAM}/` } }) },
     "an /mcp that answers without a key": { "/mcp": page("{}") },
     "an /mcp that does not say where to sign in": { "/mcp": page("{}", { status: 401, headers: { "WWW-Authenticate": "Bearer" } }) },
     "an ingest with a body": {},

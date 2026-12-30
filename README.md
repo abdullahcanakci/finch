@@ -112,8 +112,7 @@ Cloudflare's documentation on 2026-12-29.
    its ping URL at the end of the job: `curl -fsS https://finch.example/in/<id>`.
 3. **Alerts › Add email**, with a sender on the domain of step 7. Then **Send test**.
 4. **Alerts › This device › Turn on**, on each device that should get notifications. On an iPhone or iPad, first tap
-   Share, then **Add to Home Screen**, and open Finch from there. The icon may be a plain letter, because Safari may
-   fetch it without your Access session; nothing else depends on it.
+   Share, then **Add to Home Screen**, and open Finch from there.
 
 ## How it behaves
 

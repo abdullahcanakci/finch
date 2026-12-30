@@ -7,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
     <title>Finch</title>
-    <!-- Vite puts its base, /admin/, in front of these. -->
-    <link rel="icon" href="/finch.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- The two icon links are added by vite.config.ts: they are public, at /icons/, and Vite would put its
+         base, /admin/, in front of them here. -->
+    <!-- Vite puts its base, /admin/, in front of this one. -->
     <!-- use-credentials: it lies behind Access too, and browsers fetch a manifest without cookies otherwise. -->
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
     <meta name="theme-color" content="#fafaf8" />

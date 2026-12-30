@@ -36,7 +36,8 @@ self.addEventListener("push", (event) => {
       body: text(data && data.body, 300) || "Something changed. Open Finch to see what.",
       tag: text(data && data.tag, 120) || "finch",
       renotify: true,
-      icon: `${BASE}icons/icon-192.png`,
+      // Public, outside the panel: the system fetches it without the Access session.
+      icon: "/icons/icon-192.png",
       data: { path: pagePath(data && data.path) },
     }),
   );

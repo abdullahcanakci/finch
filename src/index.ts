@@ -5,6 +5,7 @@ import { oauthEndpoint } from "./auth/oauth-endpoints";
 import type { Env } from "./env";
 import { mcpEndpoint } from "./mcp/endpoint";
 import { servePanel } from "./panel";
+import { icon } from "./public/icons";
 import { ingest } from "./public/ingest";
 import { statusPage } from "./public/status";
 import { handleQueue } from "./services/delivery";
@@ -21,7 +22,8 @@ export default {
    * Access token themselves before anything else. Everything outside it is public or takes
    * Finch's own credentials: agents bring Finch keys or OAuth tokens, not Access tokens. The OAuth
    * endpoints outside /admin are exactly OAUTH_PUBLIC_PATHS; the page where the owner approves an app
-   * is under it. Nothing falls through to /admin; an unknown path is a 404.
+   * is under it. /icons is Finch's mark and nothing else of the panel (src/public/icons.ts). Nothing falls
+   * through to /admin; an unknown path is a 404.
    */
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(request.url);
@@ -29,6 +31,7 @@ export default {
     if (under(pathname, "/status")) return statusPage(request, env, ctx);
     if (under(pathname, "/admin/api")) return api.fetch(request, env, ctx);
     if (under(pathname, "/admin")) return servePanel(request, env);
+    if (under(pathname, "/icons")) return icon(request, env);
     if (pathname === "/mcp") return mcpEndpoint(request, env, ctx);
     if (under(pathname, "/api/v1")) return v1.fetch(request, env, ctx);
     if (OAUTH_PUBLIC_PATHS.includes(pathname)) return oauthEndpoint(request, env, ctx);

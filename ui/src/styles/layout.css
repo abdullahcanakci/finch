@@ -3,6 +3,23 @@ html {
   scroll-padding: 16px 0 calc(16px + var(--dock-space));
 }
 
+/*
+ * Installed on a phone, the page reaches under the status bar (viewport-fit=cover), and what scrolls up there
+ * shows through the clock, blurred. A strip of the page's own ground, as high as the bar, keeps it clear. Over
+ * the page and the session banner, under the dock, dialogs and toasts. No height where there is no inset.
+ */
+body::before {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 25;
+  height: var(--safe-t);
+  background: var(--c-bg);
+  content: "";
+  pointer-events: none;
+}
+
 /* The page: one centred column, the header with its links, and the phone's dock. */
 
 .site-head {

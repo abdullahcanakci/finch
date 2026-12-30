@@ -22,6 +22,7 @@ export function finchAt(origin, { team, open = false, noAccess = false, https = 
       if (noAccess) return new Response("Sign in", { status: 401, headers: { ...PAGE, "Cache-Control": "no-store" } });
       return new Response(null, { status: 302, headers: { Location: `https://${team}/cdn-cgi/access/login/${url.host}?kid=x` } });
     }
+    if (path === "/icons/icon-192.png") return new Response("PNG", { headers: { "Content-Type": "image/png", "X-Content-Type-Options": "nosniff" } });
     if (path === "/") return new Response(null, { status: 302, headers: { Location: `${origin}/admin/` } });
     if (path.startsWith("/in/")) return new Response(null, { headers: { "Cache-Control": "no-store" } });
     if (path.startsWith("/status/")) return new Response("<p>There is no status page here.</p>", { status: 404, headers: { ...PAGE, "Content-Type": "text/html; charset=utf-8" } });

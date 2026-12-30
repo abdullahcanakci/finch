@@ -33,7 +33,9 @@ dry runs have ever run: nothing has run on a real account yet.
   other prefix is outside Access; an unknown path is a 404. The public OAuth endpoints are exactly
   `OAUTH_PUBLIC_PATHS`.
 - **Only `src/panel.ts` reads `ASSETS`, after the Access check and only for `/admin/`.** `run_worker_first`
-  must stay `true`: without it Cloudflare serves the panel's files at the root, past Access.
+  must stay `true`: without it Cloudflare serves the panel's files at the root, past Access. The one exception is
+  Finch's mark: `src/public/icons.ts` serves the paths in its own list, `/icons/*`, to anyone, because a phone
+  fetches a Home Screen icon without the Access session. Nothing else goes on that list.
 - **Agents use credentials Finch issues** at `/mcp` and `/api/v1`: keys, or OAuth tokens after the
   owner approves a Claude app (`/mcp` only). Keys are stored only as SHA-256 hashes and shown once. The
   agent's row and grants are read on every request, whichever it brings, so a revocation or an edit
@@ -180,7 +182,7 @@ src/
     monitor-fields.ts, monitor-rows.ts                                 validation per type; stored rows
     deps.ts, db.ts, schedule.ts                                        test seams, D1 helpers, cron and queue names
   api/             HTTP routes: app.ts for the panel under /admin/api, v1.ts for scripts under /api/v1
-  public/          what anyone can reach: ingest.ts, and status.ts with its page, JSON and feed (status-html.ts, status-feed.ts, status-words.ts)
+  public/          what anyone can reach: ingest.ts, icons.ts (Finch's mark), and status.ts with its page, JSON and feed (status-html.ts, status-feed.ts, status-words.ts)
   lib/             small pure helpers: the cron parser, the TLS client, web push encryption
 ui/                the panel: React, TypeScript, Vite. ui/README.md has its layout
 test/              Vitest, running inside the Workers runtime. test/fixtures/panel stands in for ui/dist
@@ -252,8 +254,12 @@ docs/              notes for developers
   were now is worse than an error. It opens only `/admin/` or a monitor's page, whatever a push says.
 - A subscription the browser replaced is registered again when the panel opens (`KeepSubscription`), only in the place
   of the endpoint this browser remembers. A device that was removed stays removed.
-- What makes the panel an app (`APP_FILES` in `src/panel.ts`: worker, manifest, icons) lies behind Access like the
-  rest. A new icon has to be added there. The manifest's `<link>` needs `crossorigin="use-credentials"`.
+- What makes the panel an app (`APP_FILES` in `src/panel.ts`: worker, manifest) lies behind Access like the
+  rest. The manifest's `<link>` needs `crossorigin="use-credentials"`. The icons are public, at `/icons/`, not under
+  `/admin/`: a new one goes in `ICONS` (`src/public/icons.ts`), and the page's two icon links are added by
+  `ui/vite.config.ts`, because Vite would put `/admin/` in front of them in `index.html`.
+- `body::before` (`layout.css`) covers the status bar of an installed phone with the page's ground, so that nothing
+  scrolls through it. What is fixed at the top goes over it (`z-index` above 25) or starts below `--safe-t`.
 - Tests run in jsdom against a fake API (`ui/test/utils.tsx`), through the whole panel and by what is on the
   screen. Layout is not tested there: look at it in `npm run dev`, at 1280 and 390 pixels.
 

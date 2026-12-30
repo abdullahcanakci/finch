@@ -301,8 +301,12 @@ reproduce the RFC 8291 example byte for byte and decrypt what is sent. NOT PROVE
   would then answer in its place.
 - **A push given to the worker by the browser's own tools** (`ServiceWorker.deliverPushMessage`) shows its notification
   with the monitor's path. SEEN. Not tried: a push through a real push service, on any device.
-- **Unproven: the icon on an iPhone's Home Screen.** How Safari fetches `apple-touch-icon`, and with which cookies, is
-  not documented. Behind Access it may get the sign-in page and show a letter instead. Only the picture is at stake.
+- **The icons are not behind Access.** Reported by the owner on 2026-12-30: with the icons under `/admin/`, neither the
+  tab's icon nor the Home Screen icon of an iPhone showed. Whatever fetches them does so without the Access session and
+  gets the sign-in redirect. They are served at `/icons/` to anyone (`src/public/icons.ts`). NOT PROVEN on a device yet.
+- **Under the status bar of an installed iPhone app the page shows through, blurred** (owner, 2026-12-30), with
+  `viewport-fit=cover`. A fixed strip of the page's ground, `env(safe-area-inset-top)` high, covers it (`layout.css`).
+  NOT PROVEN on a device yet.
 - **Unproven: `pushsubscriptionchange` after the Access session has ended.** The worker cannot sign in, so the new
   subscription is lost until the panel is opened, where the device then shows as off.
 
@@ -329,7 +333,7 @@ Read on 2026-12-29: `/workers/runtime-apis/cache/`, `/workers/reference/how-the-
 
 ## Static assets
 
-The panel's built files (`ui/dist`), bound as `ASSETS`. `src/panel.ts` is the only reader.
+The panel's built files (`ui/dist`), bound as `ASSETS`. `src/panel.ts` is the only reader, but for the icons at `/icons/` (`src/public/icons.ts`), which are public.
 
 - With `run_worker_first: true` the Worker runs for every request, also one whose path is a file. Without it
   a matching file is served before the Worker, so without the Access check. DOCS

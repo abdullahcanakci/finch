@@ -91,7 +91,7 @@ function plan({ origin, host, local, expect, teamDomain }, { asset, get, id }) {
     header(response, "Cache-Control", "no-cache");
   };
 
-  const guarded = ["/admin", "/admin/", "/admin/api/health", "/admin/api/projects", "/admin/sw.js", "/admin/manifest.webmanifest", "/admin/icons/icon-192.png", `/admin/assets/${asset}`, "/admin/oauth/authorize"];
+  const guarded = ["/admin", "/admin/", "/admin/api/health", "/admin/api/projects", "/admin/sw.js", "/admin/manifest.webmanifest", `/admin/assets/${asset}`, "/admin/oauth/authorize"];
   const panel =
     expect !== "dev-owner"
       ? guarded.map((path) => [`GET ${path}`, (expect === "access" ? throughAccess : refusedByWorker)(path)])
@@ -101,7 +101,6 @@ function plan({ origin, host, local, expect, teamDomain }, { asset, get, id }) {
           ["GET /admin/api/health", served("/admin/api/health", /^application\/json/)],
           ["GET /admin/sw.js", served("/admin/sw.js", /^text\/javascript/, asPanel)],
           ["GET /admin/manifest.webmanifest", served("/admin/manifest.webmanifest", /^application\/manifest\+json/, asPanel)],
-          ["GET /admin/icons/icon-192.png", served("/admin/icons/icon-192.png", /^image\/png/, asPanel)],
           [`GET /admin/assets/${asset}`, served(`/admin/assets/${asset}`, /javascript/, (response) => { safePage(response); header(response, "Cache-Control", /immutable/); })],
           ["GET /admin/oauth/authorize", async () => { const response = await get("/admin/oauth/authorize"); status(response, 400); safePage(response, "same-origin"); }], // why it differs: src/connect-page.ts
         ];
@@ -147,9 +146,11 @@ function plan({ origin, host, local, expect, teamDomain }, { asset, get, id }) {
 
   const groups = [
     [`Signed out, under /admin (expecting: ${expect})`, panel],
-    ["The panel's files are nowhere else", [absent("/index.html"), absent("/finch.svg"), absent("/sw.js"), absent("/manifest.webmanifest"), absent(`/assets/${asset}`)]],
+    ["The panel's files are nowhere else", [absent("/index.html"), absent("/finch.svg"), absent("/sw.js"), absent("/manifest.webmanifest"), absent(`/assets/${asset}`), absent("/icons/index.html")]],
     ["Public", [
       ["GET /", async () => { const response = await get("/"); status(response, 302); header(response, "Location", `${origin}/admin/`); }],
+      // Public on purpose: a phone fetches the Home Screen icon without the Access session.
+      ["GET /icons/icon-192.png", served("/icons/icon-192.png", /^image\/png/, (response) => header(response, "X-Content-Type-Options", "nosniff"))],
       ingest("GET"),
       ingest("POST"),
       ["GET /status/<unknown>", async () => {

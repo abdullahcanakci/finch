@@ -51,14 +51,11 @@ const IMMUTABLE = "private, max-age=31536000, immutable";
  * What makes the panel an installable app. Their types are said here, not left to the asset server, and one
  * that is missing is a 404: index.html in its place would be taken for a broken service worker or manifest.
  * The worker needs no Service-Worker-Allowed: it lies in /admin/, which is as far as its scope may go.
+ * The icons are not here: they are public, at /icons/ (src/public/icons.ts).
  */
 const APP_FILES: Record<string, string> = {
   "/sw.js": "text/javascript; charset=utf-8",
   "/manifest.webmanifest": "application/manifest+json; charset=utf-8",
-  "/icons/icon-192.png": "image/png",
-  "/icons/icon-512.png": "image/png",
-  "/icons/icon-maskable-512.png": "image/png",
-  "/icons/apple-touch-icon.png": "image/png",
 };
 
 const isHtml = (response: Response) => (response.headers.get("Content-Type") ?? "").startsWith("text/html");
@@ -75,8 +72,8 @@ function asset(request: Request, env: Env, path: string): Promise<Response> {
 /**
  * Everything under /admin except /admin/api, behind the same Access check: the page where the owner
  * approves a Claude app, and the built panel. The Worker runs first for every request
- * (`run_worker_first` in wrangler.jsonc) and nothing else reads ASSETS, so no file of the panel is served
- * without this check or anywhere but under /admin/.
+ * (`run_worker_first` in wrangler.jsonc) and nothing else reads ASSETS but the public icons
+ * (src/public/icons.ts), so no other file of the panel is served without this check or anywhere but under /admin/.
  *
  * The files lie in ui/dist without the prefix, which is taken off here. A path that is no file is one of
  * the panel's own routes and gets index.html.

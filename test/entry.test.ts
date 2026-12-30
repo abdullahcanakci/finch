@@ -42,6 +42,11 @@ const PUBLIC: [path: string, status: number][] = [
   ["/index.html", 404],
   ["/assets/app-test1234.js", 404],
   ["/finch.svg", 404],
+  // Finch's mark is public, and only that (icons.test.ts).
+  ["/icons/icon-192.png", 200],
+  ["/icons/index.html", 404],
+  ["/icons", 404],
+  ["/iconsx", 404],
   ["/monitors/abc", 404],
   // Lookalikes of a prefix are not the prefix.
   ["/administrator", 404],

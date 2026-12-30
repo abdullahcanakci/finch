@@ -263,7 +263,7 @@ describe("the installed app", () => {
   it("is all of the panel and nothing else", () => {
     const app = JSON.parse(manifest) as { id: string; start_url: string; scope: string; icons: { src: string; purpose: string }[] };
     expect([app.id, app.start_url, app.scope]).toEqual(["/admin/", "/admin/", "/admin/"]);
-    for (const { src } of app.icons) expect(src).toMatch(/^\/admin\/icons\//);
+    for (const { src } of app.icons) expect(src).toMatch(/^\/icons\//);
     expect(app.icons.map(({ purpose }) => purpose)).toContain("maskable");
     const { container } = pushWorld();
     registerServiceWorker();
@@ -282,7 +282,7 @@ describe("the service worker", () => {
     await push({ v: 1, title: "api.site.example is down", body: "HTTP 503", tag: "m1", path: `/admin/monitors/${ID}` });
     await fire("push", { data: { json: () => { throw new SyntaxError("no"); } } });
     await fire("push", { data: null });
-    expect(shown[0]).toEqual({ title: "api.site.example is down", options: { body: "HTTP 503", tag: "m1", renotify: true, icon: "/admin/icons/icon-192.png", data: { path: `/admin/monitors/${ID}` } } });
+    expect(shown[0]).toEqual({ title: "api.site.example is down", options: { body: "HTTP 503", tag: "m1", renotify: true, icon: "/icons/icon-192.png", data: { path: `/admin/monitors/${ID}` } } });
     expect(shown.slice(1).map(({ title, options }) => [title, options.data.path])).toEqual([["Finch", "/admin/"], ["Finch", "/admin/"]]);
   });
 

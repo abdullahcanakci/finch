@@ -18,7 +18,7 @@
   "preview_urls": false,
 
   // The panel, built by `npm run build` into ui/dist. The Worker runs first for every request, so no file
-  // is served without its Access check, and only under /admin/ (src/panel.ts). Unknown paths get
+  // is served without its Access check, and only under /admin/ (src/panel.ts); only Finch's mark is public, at /icons/ (src/public/icons.ts). Unknown paths get
   // index.html, for the panel's own router. See docs/cloudflare-notes.md, "Static assets".
   "assets": {
     "directory": "./ui/dist",

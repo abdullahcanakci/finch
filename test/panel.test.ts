@@ -18,9 +18,8 @@ const SCRIPT = "/admin/assets/app-test1234.js";
 const APP_FILES = [
   ["/admin/sw.js", "text/javascript; charset=utf-8", "finch test worker"],
   ["/admin/manifest.webmanifest", "application/manifest+json; charset=utf-8", "Finch test manifest"],
-  ["/admin/icons/icon-192.png", "image/png", "PNG"],
 ] as const;
-const FILES = ["/admin/", "/admin/index.html", "/admin/monitors/abc", SCRIPT, "/admin/finch.svg", ...APP_FILES.map(([path]) => path)];
+const FILES = ["/admin/", "/admin/index.html", "/admin/monitors/abc", SCRIPT, "/admin/icons/finch.svg", ...APP_FILES.map(([path]) => path)];
 
 describe("panel", () => {
   it("without an Access token answers the 401 page and none of the panel", async () => {
@@ -43,7 +42,7 @@ describe("panel", () => {
     const ASSETS = { fetch: vi.fn(async () => new Response("leaked")) } as unknown as Fetcher;
     const spied = { ...accessEnv, ASSETS };
     for (const path of FILES) await call(path, { auth: false, env: spied });
-    for (const path of ["/", "/index.html", "/assets/app-test1234.js", "/finch.svg", "/monitors/abc", "/administrator", "/status/assets/app-test1234.js", "/in/index.html", "/admin/api/index.html", "/sw.js", "/manifest.webmanifest", "/icons/icon-192.png", "/status/sw.js"]) {
+    for (const path of ["/", "/index.html", "/assets/app-test1234.js", "/finch.svg", "/icons/index.html", "/icons/../index.html", "/icons/no-such.png", "/monitors/abc", "/administrator", "/status/assets/app-test1234.js", "/in/index.html", "/admin/api/index.html", "/sw.js", "/manifest.webmanifest", "/status/sw.js"]) {
       const response = await call(path, { env: spied });
       expect(await response.text(), path).not.toContain("leaked");
     }
@@ -88,12 +87,12 @@ describe("panel", () => {
   });
 
   it("serves other files as what they are, asking again each time", async () => {
-    const icon = await call("/admin/finch.svg");
+    const icon = await call("/admin/icons/finch.svg");
     expect(icon.headers.get("Content-Type")).toMatch(/^image\/svg\+xml/);
     expect(icon.headers.get("Cache-Control")).toBe("no-cache");
     expect(await icon.text()).toContain("<svg");
     const etag = icon.headers.get("ETag");
-    if (etag) expect((await call("/admin/finch.svg", { headers: { "If-None-Match": etag } })).status).toBe(304);
+    if (etag) expect((await call("/admin/icons/finch.svg", { headers: { "If-None-Match": etag } })).status).toBe(304);
   });
 
   it("serves what makes it an app by its type, never kept, and with no wider scope than /admin/", async () => {
@@ -109,9 +108,13 @@ describe("panel", () => {
   });
 
   it("answers 404 for one of them that is missing, never index.html", async () => {
-    const response = await call("/admin/icons/apple-touch-icon.png", { headers: { Accept: "text/html", "Sec-Fetch-Mode": "navigate" } });
-    expect(response.status).toBe(404);
-    expect(await response.text()).not.toContain(MARKER);
+    // What the asset server answers for a file it does not have: the panel's page.
+    const ASSETS = { fetch: async () => new Response(MARKER, { headers: { "Content-Type": "text/html; charset=utf-8" } }) } as unknown as Fetcher;
+    for (const [path] of APP_FILES) {
+      const response = await call(path, { env: { ...accessEnv, ASSETS }, headers: { Accept: "text/html", "Sec-Fetch-Mode": "navigate" } });
+      expect(response.status, path).toBe(404);
+      expect(await response.text()).not.toContain(MARKER);
+    }
   });
 
   it("has none of them at the root, not even for the owner", async () => {
