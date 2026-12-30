@@ -1,0 +1,615 @@
+/* What belongs to one screen. */
+
+/* ---- Dashboard */
+.page-head + .pills {
+  margin-top: -8px;
+}
+
+@media (max-width: 640px) {
+  .page-head + .pills {
+    margin-top: -11px;
+  }
+}
+
+/* On a phone "New monitor" and its like are a plus. The words stay, for screen readers. */
+@media (max-width: 640px) {
+  .new-link {
+    width: 42px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .new-link-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+.new-link svg {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .new-link svg {
+    display: block;
+  }
+}
+
+/* ---- One monitor, project and the like. The title can be long: on a phone the buttons go below it. */
+@media (max-width: 640px) {
+  .stacked-actions {
+    display: contents;
+  }
+
+  .page-head:has(.stacked-actions) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-head:has(.stacked-actions) .btn {
+    flex: 1;
+  }
+}
+
+.chart {
+  padding: 12px 18px 10px;
+}
+
+.chart-readout {
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: space-between;
+  min-height: 20px;
+  overflow: hidden;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.chart-readout > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-readout strong {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  touch-action: pan-y;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--c-muted);
+}
+
+.chart-table {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-control);
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--c-line-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.chart-table th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.chart-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--c-hover);
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .chart {
+    padding: 12px 12px 8px;
+  }
+
+  .chart-table th,
+  .chart-table td {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* "Table" is 40px to the finger. */
+  .chart-readout {
+    align-items: center;
+    margin: -10px 0;
+    min-height: 40px;
+  }
+
+  .chart-readout .link-button {
+    min-width: 48px;
+    height: 40px;
+    text-align: right;
+  }
+}
+
+/* Something to read whole: an address to copy, a certificate's names. Unlike a row, it wraps. */
+.fact-row {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--row-pad);
+  border-bottom: 1px solid var(--c-line-soft);
+}
+
+.fact-row:last-child {
+  border-bottom: 0;
+}
+
+.fact-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ping-url {
+  font-size: 14px;
+}
+
+.deploy-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--row-pad);
+}
+
+.deploy-form > p {
+  flex: 1 1 260px;
+}
+
+.deploy-form > .field-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.deploy-form-controls {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.deploy-form-controls .control {
+  width: 68px;
+  height: var(--button-small-h);
+}
+
+@media (max-width: 640px) {
+  .deploy-form-controls .control {
+    height: var(--input-h);
+  }
+}
+
+/* ---- Monitor forms */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.form-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+}
+
+.form-pair-end {
+  align-items: end;
+}
+
+.duration-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-actions > div {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.form-note {
+  margin-top: -16px;
+}
+
+.card-gap {
+  margin-top: var(--sp-3);
+}
+
+.link-button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-accent-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link-button[aria-pressed="true"] {
+  color: var(--c-ink);
+  text-decoration: underline;
+}
+
+.chart-outage {
+  fill: var(--c-down-tint);
+}
+
+.chart-grid,
+.chart-axis,
+.chart-line,
+.chart-cursor path {
+  fill: none;
+}
+
+.chart-grid {
+  stroke: var(--c-line-soft);
+}
+
+.chart-axis {
+  stroke: var(--c-off-ring);
+}
+
+.chart-labels {
+  fill: var(--c-muted);
+}
+
+.chart-outage-label {
+  fill: var(--c-down);
+  font-weight: 500;
+}
+
+.chart-line {
+  stroke: var(--c-accent-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-dot {
+  fill: var(--c-accent-text);
+}
+
+.chart-cursor path {
+  stroke: var(--c-off-ring);
+}
+
+.chart-cursor circle {
+  fill: var(--c-accent-text);
+  stroke: var(--c-surface);
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  .ping-url-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---- Projects */
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.colors legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: var(--fs-control);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  /* All seven in one line, however narrow. */
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 42px));
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .color {
+    width: auto;
+  }
+}
+
+/* The dot is what one sees; the radio button under it is what one uses. */
+.color {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-h);
+  height: var(--button-h);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  cursor: pointer;
+}
+
+.color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.color:has(input:checked) {
+  border-color: var(--c-ink);
+  background: var(--c-surface);
+}
+
+.color:has(input:focus-visible) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.section-note {
+  margin-top: var(--sp-2);
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  align-items: center;
+  margin-top: var(--sp-3);
+}
+
+/* ---- Status page setup: whether a monitor is shown, and the name visitors see. On a phone the name goes below. */
+.publish-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  gap: 6px 14px;
+  align-items: center;
+  padding: var(--row-pad);
+  border-bottom: 1px solid var(--c-line-soft);
+}
+
+.card-list > li:last-child > .publish-row {
+  border-bottom: 0;
+}
+
+.publish-row > label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: var(--input-h);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publish-row input[type="checkbox"] {
+  flex: none;
+}
+
+.publish-row > label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.publish-row > .field-error {
+  grid-column: 1 / -1;
+  margin: 0 0 0 32px;
+}
+
+@media (max-width: 640px) {
+  .publish-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .publish-row > .control {
+    width: auto;
+    margin-left: 32px;
+  }
+}
+
+.updates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.updates p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.post-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-end;
+}
+
+.post-row > .field {
+  flex: 0 1 200px;
+}
+
+@media (max-width: 640px) {
+  .address-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---- Agents */
+.permission-legend {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-small);
+}
+
+.permission-legend > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.permission-legend dt {
+  font-weight: 600;
+}
+
+.permission-legend dd {
+  margin: 0;
+  color: var(--c-muted);
+}
+
+/* Fixed, so that a long project name is cut and never pushes the boxes off a phone. */
+.permissions {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.permissions th,
+.permissions td {
+  height: 42px;
+  padding: 0;
+  border-top: 1px solid var(--c-line-soft);
+  text-align: center;
+}
+
+.permissions thead th {
+  width: 72px;
+  height: 32px;
+  border-top: 0;
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.permissions tr > th:first-child {
+  width: auto;
+  overflow: hidden;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permissions td > label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  cursor: pointer;
+}
+
+.permissions td > label:has(input:disabled) {
+  cursor: default;
+}
+
+.permissions input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--c-accent-text);
+}
+
+.key-box,
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.key-row,
+.example-head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.key-row code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Wraps, as a command cut at the edge cannot be checked before it is run. Copy gives it unbroken. */
+.example pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .permissions thead th {
+    width: 54px;
+  }
+
+  .key-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---- Alerts. The place for a test's result is there before the result, for screen readers; empty, it takes no room. */
+.test-result:empty {
+  position: absolute;
+}
+
+.pre {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

@@ -1,0 +1,17 @@
+{
+  "about": "validity from 2049 (UTCTime) to 2055 (GeneralizedTime), no subjectAltName",
+  "bytes": "FgMDAFsCAABXAwMQ0R9VskXYosTMvlOiKAd1DWN8A9Upd2QBLYb6hIbP3iBOMhrQ9meIG6j+Nu9wQDG7fxK+y1J34QkhR4YJ6F8ZVcArAAAP/wEAAQAACwACAQAAFwAAFgMDAXILAAFuAAFrAAFoMIIBZDCCAQqgAwIBAgIUJ5jIAzSpNAIRJrhgJopja6vcW/AwCgYIKoZIzj0EAwIwFzEVMBMGA1UEAwwMbGF0ZS5leGFtcGxlMCAXDTQ5MTIzMTIzNTk1OVoYDzIwNTUxMjMxMjM1OTU5WjAXMRUwEwYDVQQDDAxsYXRlLmV4YW1wbGUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQO3pmysF0xZTWpeclpZS4a5X+rvkSZiWnfcjfXGITZ5msT8TEn26AJ9Klo6ITkYqradWw3au4HaK6Ayfqq/hOEozIwMDAdBgNVHQ4EFgQUuxGqzsnLi8bS7mZSAc5KOF/1UnIwDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBee2VnypO+LD1ZJgZ63ecUdYAJsnSSF0j+bWHmWeREVgIhAMSS4V5z1YbXeByVpJwJCgUTQ3aQAigYriNCxZAAqTJJFgMDAHMMAABvAwAdICXImFNy0QM3xgzeGV0FrHVIdL06nnM6vuE8wONPqOtBBAMARzBFAiBOKWCiqBi1mGnElTfmM4D/p9S/n9sEOpm3+FuMWHvHLQIhANUlJCvIVOVOJy1iwdjpJXbgvPMQ1J7CEi273Iqu07HXFgMDAAQOAAAA",
+  "certificate": {
+    "sha256": "af64dfea9a88dded7b59b4936057d809760ceec416ca9fd243297714dc29a7f3",
+    "notBefore": "2049-12-31T23:59:59.000Z",
+    "notAfter": "2055-12-31T23:59:59.000Z",
+    "subject": {
+      "commonName": "late.example"
+    },
+    "issuer": {
+      "commonName": "late.example",
+      "organization": null
+    },
+    "names": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "about": "self-signed ECDSA, critical subjectAltName",
+  "bytes": "FgMDAFsCAABXAwMeI5JglLhJPQpVthzaopgr3U8dFaaUqpLL0Nia2gefVCAoUA1EH1yxuvV1/vsw3cCgbU4kyqugACa8HQ8eYqK7o8ArAAAP/wEAAQAACwACAQAAFwAAFgMDAcELAAG9AAG6AAG3MIIBszCCAVmgAwIBAgIUF3SYaEeimCseXTtHXQd9djmjSQwwCgYIKoZIzj0EAwIwMTEXMBUGA1UECgwORmluY2ggRml4dHVyZXMxFjAUBgNVBAMMDWVjZHNhLmV4YW1wbGUwHhcNMjYwMTAxMDAwMDAwWhcNMjcwNjAxMTIzNDU2WjAxMRcwFQYDVQQKDA5GaW5jaCBGaXh0dXJlczEWMBQGA1UEAwwNZWNkc2EuZXhhbXBsZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABFcpvlngGCfBWHcS3dn0P9I89KbZks0h+ZjsabcwgRxYsb+DuF5WiIN0VCCc4EpIayG4a1oeFQdzCsLwPQyECtijTzBNMB0GA1UdDgQWBBQ0xGbpXPAyOZhjB5xomD9LGxB6AzAPBgNVHRMBAf8EBTADAQH/MBsGA1UdEQEB/wQRMA+CDWVjZHNhLmV4YW1wbGUwCgYIKoZIzj0EAwIDSAAwRQIgO3CZYUAg923McRGVS8SmoCJ3BiZpN4p/UWEGmOHSNJgCIQDF4Bzir2ZJ2jLPZk6kpwT8SDNCG763/ISsoi6FQbH5ZBYDAwByDAAAbgMAHSDyYsyROgxaTlJlW5aBl70R6cCesGSGUW+kceeZ3bVyKgQDAEYwRAIgWZwV/msr2bm0qj4BysYv2oByBHG46pzKPVh91NtqLbECIEUB8S5naEprOrwXwuPtTnggotSwD28hoscdDU77/D/qFgMDAAQOAAAA",
+  "certificate": {
+    "sha256": "f7ab8aa73b9fb9e968ceae8dbaf97eabc3255f3255618f1541a1b264a616c6a7",
+    "notBefore": "2026-01-01T00:00:00.000Z",
+    "notAfter": "2027-06-01T12:34:56.000Z",
+    "subject": {
+      "commonName": "ecdsa.example"
+    },
+    "issuer": {
+      "commonName": "ecdsa.example",
+      "organization": "Finch Fixtures"
+    },
+    "names": [
+      "ecdsa.example"
+    ]
+  }
+}

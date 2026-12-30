@@ -1,0 +1,113 @@
+/*
+ * Finch design tokens: the one place for colours, type, spacing, radii and control sizes, from the
+ * approved mock-ups. Light only; there is no dark panel for now.
+ * Fonts: Inter, Space Grotesk and JetBrains Mono are named first but NOT loaded. No third-party font CDN:
+ * it would see every visit, and the panel's policy (src/panel.ts) forbids it. People without the fonts
+ * see the system's, until self-hosting them is decided.
+ */
+:root {
+  color-scheme: light;
+
+  /* Ground, ink, lines */
+  --c-bg: #fafaf8;
+  --c-surface: #ffffff;
+  --c-hover: #f5f5f2;
+  --c-well: #f0f0ec;
+  --c-ink: #071e39;
+  --c-muted: #4e5f73;
+  --c-line: #e4e4df;
+  --c-line-soft: #ecece8;
+  /* 3:1 or more on every ground a control is on, or its edge cannot be seen. */
+  --c-control-border: #84898c;
+
+  /* The brand teal is for fills, dots and the underline. As text on a light ground it is too faint
+     (2.3:1); --c-accent-text is the teal for words and lines. */
+  --c-accent: #00b99c;
+  --c-accent-text: #00705f;
+
+  /* States: a tint and the text on it */
+  --c-up-tint: #cdf5e1;
+  --c-down: #b3261e;
+  --c-down-strong: #8f1d17;
+  --c-down-tint: #fde4df;
+  --c-warn: #8a5300;
+  --c-warn-tint: #ffefc7;
+  --c-off-tint: #ecece8;
+  --c-off-ring: #7a8794;
+
+  /* On navy: the filled button, the dock, the toast */
+  --c-navy-hover: #12325a;
+  --c-on-navy: #fff7e9;
+  --c-on-navy-muted: #9db0c4;
+  --c-dock-current: rgba(0, 185, 156, 0.18);
+  --c-scrim: rgba(7, 30, 57, 0.5);
+  --c-focus: #00705f;
+
+  /* Type */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-body: 14px;
+  --fs-control: 13px;
+  --fs-input: 14px;
+  --fs-small: 12.5px;
+  --fs-label: 12px;
+  --fs-title: 30px;
+  --fs-fact: 22px;
+  --lh-body: 1.45;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 28px;
+  --page-pad: 32px;
+  --row-pad: 14px 18px;
+
+  /* Radii */
+  --r-control: 8px;
+  --r-card: 10px;
+  --r-modal: 12px;
+  --r-dock: 16px;
+  --r-pill: 999px;
+
+  /* Sizes */
+  --page-w: 760px;
+  --button-h: 36px;
+  --button-small-h: 32px;
+  --input-h: 38px;
+  --pill-h: 30px;
+  /* Space the device keeps for itself: the notch at the top, the home indicator at the bottom. */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  /* How far up from the bottom the phone's dock reaches. Zero where there is none. */
+  --dock-space: 0px;
+
+  /* Elevation and motion */
+  --shadow-modal: 0 18px 50px rgba(7, 30, 57, 0.3);
+  --shadow-dock: 0 10px 30px rgba(7, 30, 57, 0.25);
+  --dur: 140ms;
+}
+
+/* Phone: one breakpoint, 640px. Controls grow to 42px, and inputs to 16px, below which iOS zooms in on focus. */
+@media (max-width: 640px) {
+  :root {
+    --button-h: 42px;
+    --button-small-h: 36px;
+    --input-h: 42px;
+    --fs-input: 16px;
+    --fs-title: 26px;
+    --fs-fact: 18px;
+    --page-pad: 18px;
+    --row-pad: 12px 14px;
+    --dock-space: calc(84px + var(--safe-b));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

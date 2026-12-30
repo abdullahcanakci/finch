@@ -1,0 +1,108 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "finch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  // Outbound fetch() always goes through the public front door. Without the flag, a check of a
+  // hostname on this Worker's own zone would go straight to the origin, skipping Workers and
+  // security rules, so Finch would not see what a visitor sees. No effect in local runs
+  // (docs/cloudflare-notes.md, "Same-zone fetch").
+  "compatibility_flags": ["global_fetch_strictly_public"],
+
+  // This file is the template for local development and the tests. It holds nothing
+  // account-specific: `npm run setup` and `npm run deploy` write a gitignored wrangler.local.jsonc from
+  // it and .env, and deploy that. Never deploy this file.
+  // Off here too, so a deploy of this file by mistake opens no workers.dev or preview URL, which
+  // Cloudflare Access does not guard (wrangler dev ignores both).
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // The panel, built by `npm run build` into ui/dist. The Worker runs first for every request, so no file
+  // is served without its Access check, and only under /admin/ (src/panel.ts). Unknown paths get
+  // index.html, for the panel's own router. See docs/cloudflare-notes.md, "Static assets".
+  "assets": {
+    "directory": "./ui/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+
+  // Vars. Local runs get them from .dev.vars (see .dev.vars.example):
+  //   ACCESS_TEAM_DOMAIN  Cloudflare Access team domain, e.g. your-team.cloudflareaccess.com
+  //   ACCESS_AUD          Audience (AUD) tag of the Access application that protects /admin
+  // Optional:
+  //   PUBLIC_ORIGIN       where people open Finch, e.g. https://finch.example; makes the links in alert email work
+  //   VAPID_PRIVATE_KEY   secret, for web push: a P-256 private JWK. The deploy makes it; never put it here
+  //   VAPID_SUBJECT       a mailto: or https: contact for the push services
+  // Local development only:
+  //   DEV_OWNER_EMAIL     act as this owner on localhost when Access is not configured
+
+  // UTC. scheduled() tells them apart by these exact strings (src/services/schedule.ts), so
+  // change both places together; a test compares them.
+  "triggers": {
+    "crons": [
+      "* * * * *", // due checks, late callbacks and alerts that are due
+      "17 3 * * *" // daily roll-ups, certificate checks and retention
+    ]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "finch",
+      // Placeholder for local runs. Real ids stay out of this repository.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // OAuth clients, grants and tokens for connected Claude apps (docs/mcp-oauth.md). No id here: local
+  // runs and tests get a local namespace. Optional: without the binding, connecting apps reports itself
+  // unavailable, and Finch keys work as before.
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV"
+    }
+  ],
+  // In front of /oauth/register and /oauth/token, which anyone can call (docs/mcp-oauth.md): requests a
+  // minute, in each Cloudflare location, for all registrations together and for each caller of the token
+  // endpoint. namespace_id is any integer not used by another rate limit of the account.
+  "ratelimits": [
+    {
+      "name": "OAUTH_LIMITER",
+      "namespace_id": "7301",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ],
+  // Alert email, through Cloudflare Email Sending.
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  // Alerts on their way out: one message per alert_log row (src/services/delivery.ts). This Worker is
+  // both ends. What still fails after the last retry goes to the dead-letter queue, whose consumer
+  // marks the row failed. queue() tells the two apart by name and counts the retries, so the names and
+  // max_retries are repeated in src/services/schedule.ts; a test compares them.
+  "queues": {
+    "producers": [
+      {
+        "binding": "ALERTS",
+        "queue": "finch-alerts"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "finch-alerts",
+        "max_batch_size": 10,
+        "max_batch_timeout": 1, // seconds; an alert should not wait for company
+        "max_retries": 5,
+        "dead_letter_queue": "finch-alerts-dead"
+      },
+      {
+        "queue": "finch-alerts-dead",
+        "max_batch_size": 25,
+        "max_retries": 5
+      }
+    ]
+  }
+}

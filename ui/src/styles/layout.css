@@ -1,0 +1,280 @@
+/* Focus never lands under what floats over the page: the dock, and a toast at the top of a phone. */
+html {
+  scroll-padding: 16px 0 calc(16px + var(--dock-space));
+}
+
+/* The page: one centred column, the header with its links, and the phone's dock. */
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: calc(22px + var(--safe-t)) var(--page-pad) 0;
+}
+
+/* The mock-ups pad outside the 760px column. */
+@media (min-width: 641px) {
+  .site-head,
+  .page {
+    box-sizing: content-box;
+  }
+
+  .site-head {
+    padding-right: var(--page-pad);
+    padding-left: var(--page-pad);
+  }
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 4px 22px;
+}
+
+.nav a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--c-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--c-ink);
+}
+
+.nav a[aria-current] {
+  border-bottom-color: var(--c-accent);
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.nav svg {
+  display: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 32px var(--page-pad) 48px;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.back-link {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-control);
+  font-weight: 500;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back-link + .page-head {
+  margin-top: -12px;
+}
+
+.page-titles {
+  min-width: 0;
+}
+
+.page-titles h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* Focused by the panel, for screen readers, and not a control. */
+.page-titles h1:focus {
+  outline: none;
+}
+
+.page-titles p {
+  margin-top: 4px;
+  color: var(--c-muted);
+  overflow-wrap: anywhere;
+}
+
+.page-actions {
+  display: flex;
+  flex: none;
+  gap: var(--sp-2);
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  background: var(--c-ink);
+  color: var(--c-on-navy);
+}
+
+.skip-link:focus {
+  top: 8px;
+  color: var(--c-on-navy);
+}
+
+.phone-only {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .phone-only {
+    display: revert;
+  }
+
+  .site-head {
+    padding-top: calc(18px + var(--safe-t));
+  }
+
+  /* 41px to the finger, in the room it had. */
+  .back-link {
+    margin: -11px 0;
+    padding: 11px 0;
+  }
+
+  .back-link + .page-head {
+    margin-top: -12px;
+  }
+
+  /* Room to scroll the last row clear of the dock. */
+  .page {
+    padding-top: 24px;
+    padding-bottom: calc(36px + var(--dock-space));
+  }
+
+  .nav {
+    position: fixed;
+    bottom: calc(16px + var(--safe-b));
+    left: 50%;
+    z-index: 30;
+    gap: 4px;
+    padding: 6px;
+    border-radius: var(--r-dock);
+    background: var(--c-ink);
+    box-shadow: var(--shadow-dock);
+    transform: translateX(-50%);
+  }
+
+  .nav a,
+  .nav a:hover {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    min-width: 68px;
+    padding: 8px 6px;
+    border: 0;
+    border-radius: 11px;
+    color: var(--c-on-navy-muted);
+    font-size: 11px;
+  }
+
+  .nav a[aria-current],
+  .nav a[aria-current]:hover {
+    background: var(--c-dock-current);
+    color: var(--c-up-tint);
+    font-weight: 500;
+  }
+
+  .nav a:focus-visible {
+    outline-color: var(--c-up-tint);
+  }
+
+  .nav svg {
+    display: block;
+  }
+}
+
+/* ---- Instead of a page: loading, not signed in, crashed */
+.full-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--page-pad);
+}
+
+.full-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-width: 480px;
+  padding: 24px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-modal);
+  background: var(--c-surface);
+}
+
+.full-page-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.full-page-detail {
+  margin: 0;
+  padding: var(--sp-3);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--c-hover);
+  white-space: pre-wrap;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* Stays in view: whoever is told is often at the end of a long form. */
+.session-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: calc(8px + var(--safe-t)) var(--page-pad) 0;
+}
+
+html:has(.session-banner) {
+  scroll-padding-top: 190px;
+}

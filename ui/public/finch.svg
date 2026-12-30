@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Finch</title>
+  <rect id="background" width="1254" height="1254" fill="#CDF5E1"/>
+  <path id="head" fill="#071E39" d="M198 585C220 372 397 205 612 205C766 205 897 293 961 429L1122 541L1000 597L920 729L565 905L259 776Z"/>
+  <path id="wing" fill="#00B99C" d="M198 585C346 565 497 651 578 776L510 929L424 1002C275 925 182 759 198 585Z"/>
+  <path id="breast" fill="#FFF7E9" d="M424 1002C513 768 747 630 1000 597C1015 847 832 1048 600 1048C536 1048 476 1030 424 1002Z"/>
+  <path id="beak" fill="#00B99C" d="M844 591C851 519 895 449 961 429L1122 541Z"/>
+  <circle id="eye" cx="673" cy="432" r="54.5" fill="#FFF7E9"/>
+</svg>

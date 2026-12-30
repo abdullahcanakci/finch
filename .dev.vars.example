@@ -1,0 +1,13 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# Leave both empty to use DEV_OWNER_EMAIL below. To test against a real Access application, set
+#   ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com
+#   ACCESS_AUD=<the Access application's AUD tag>
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+# Local development only: act as this owner on localhost when Access is not configured.
+DEV_OWNER_EMAIL=owner@finch.example
+# Where people open Finch: makes the links in alert email work.
+PUBLIC_ORIGIN=http://localhost:8787
+# Web push. Without both, the channel says it is not available. README.md has a command that makes a key.
+VAPID_PRIVATE_KEY=
+VAPID_SUBJECT=
