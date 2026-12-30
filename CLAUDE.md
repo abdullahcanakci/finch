@@ -149,7 +149,7 @@ dry runs have ever run: nothing has run on a real account yet.
   asks in so many words. Of `npm run setup` and `npm run deploy`, run only `-- --dry-run`.
 - Commit real domains, email addresses, account, zone or database ids, Access team names or
   audience tags, keys, or absolute local paths. Use `*.example` and placeholders. Tests generate
-  their own keys.
+  their own keys. The one exception is Finch's own site, which the status page's "Powered by Finch" links to.
 - Commit `.dev.vars`, `.env`, `wrangler.local.jsonc` or any Wrangler config that has real ids written into it.
 - Add a dependency without a reason stated in the change. The dependency list is meant to stay
   short enough to audit.

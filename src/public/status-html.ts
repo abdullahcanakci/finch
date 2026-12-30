@@ -60,6 +60,7 @@ h3{min-width:0;font-size:15px;font-weight:600}
 .more{margin-top:8px;font-size:12.5px}
 footer{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted)}
 footer svg{width:20px;height:20px;border-radius:5px}
+footer a{color:inherit}
 @media(max-width:640px){
 .page{padding:28px 18px 24px;gap:22px}
 .name svg{width:34px;height:34px;border-radius:9px}
@@ -150,7 +151,7 @@ export function renderPage(page: StatusPage, address: string): string {
 <main>${banner(page)}
 <section><h2>Services, last 90 days</h2>${services}</section>
 <section><h2>Incidents</h2>${page.incidents.length ? `<ul class="card">${page.incidents.map(incidentItem).join("")}</ul>` : ""}${quiet}${more}</section></main>
-<footer>${LOGO}Powered by Finch</footer>
+<footer>${LOGO}<a href="https://finch.od2.studio" rel="noopener">Powered by Finch</a></footer>
 </div></body>
 </html>
 `;

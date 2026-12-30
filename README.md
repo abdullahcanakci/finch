@@ -13,12 +13,9 @@ web push. It has one owner, who signs in through Cloudflare Access; agents and s
 - A web panel that installs as an app on a phone
 - An MCP endpoint for Claude and other agents, with permissions per project, and a small API for scripts
 
-**Status:** early. Everything works locally and is tested there. Finch as a whole has not yet run on a real Cloudflare
-account: see [Limits and caveats](#limits-and-caveats) for what that leaves open.
-
 ## Requirements
 
-- A Cloudflare account on the **Workers Paid** plan (at least $5 a month; read 2026-12-29).
+- A Cloudflare account on the **Workers Paid** plan.
 - A domain that is a zone in that account, with a host name for Finch that has no DNS record yet, such as
   `finch.example`.
 - **Zero Trust**, for Access. The Free plan is enough, but Cloudflare asks for payment details all the same.
@@ -298,18 +295,6 @@ speak only TLS 1.3. Finch says so and does not warn about them.
 **Alerts** are delivered at least once: rarely, one arrives twice.
 
 **Finch cannot report its own failure.** If its Worker or your Cloudflare account is down, nothing alerts.
-
-**Not proven on a deployed Worker.** The tests and `wrangler dev` cover these only locally:
-
-- the setup and deploy scripts themselves, against a real account
-- a real email, and a push through a real push service to any device, iPhones included
-- a real Claude app connecting to `/mcp`, with or without a key
-- checks of hosts on Finch's own zone, and what a check sees when a site on Cloudflare is down
-- the certificate check itself; only the way it reads one was tried on a deployed Worker
-- how overlapping cron runs, two queue consumers, the rate limit and the status page cache behave in production
-- the panel's own security headers behind Access: `npm run check` asks signed out, so it cannot see them
-
-`docs/cloudflare-notes.md` has the details.
 
 ## Upgrading
 

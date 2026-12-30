@@ -11,6 +11,9 @@ import { postStatusUpdate } from "../src/services/status-updates";
 import { call, json, ORIGIN } from "./api-helpers";
 import { agent, appError, callback, env, fakeClock, insert, insertMonitor, insertProject, newId, owner, wipe } from "./helpers";
 
+/** The page's only link: Finch's own site, in the footer. */
+const FOOTER_LINK = '<a href="https://finch.od2.studio" rel="noopener">Powered by Finch</a>';
+
 const START = "2027-03-10T12:00:00.000Z";
 const clock = fakeClock(START);
 const MIN = 60_000;
@@ -90,9 +93,9 @@ describe("what never appears", () => {
       expect(body, form).toContain("We are on it");
       for (const secret of [...secrets, ...ids]) expect(body, `${secret} in ${form}`).not.toContain(secret);
     }
-    // No attribute that could carry an id. The one <a>-like link is the feed's.
+    // No attribute that could carry an id. The one link is the footer's, to Finch's own site, the same on every page.
     expect(forms.html).not.toMatch(/\s(id|data-[a-z-]+)=/);
-    expect(forms.html).not.toContain("<a ");
+    expect(forms.html.match(/<a [^>]*>.*?<\/a>/g)).toEqual([FOOTER_LINK]);
   });
 
   it("a monitor's own name where it has no public one, or one of invisible characters only", async () => {
@@ -180,7 +183,7 @@ describe("escaping", () => {
       expect(html, field).toContain(ESCAPED);
       if (field !== "intro") expect(feed, field).toContain(ESCAPED);
       for (const form of [html, feed]) {
-        expect(form, field).not.toMatch(/<script|<img|<a |javascript:/i);
+        expect(form.replace(FOOTER_LINK, ""), field).not.toMatch(/<script|<img|<a |javascript:/i);
         // Out of place, any of these would have ended an attribute.
         expect(form, field).not.toMatch(/"double"|'single'/);
         expect(form, field).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#39;)/);
@@ -632,7 +635,9 @@ describe("over HTTP", () => {
     );
     // The hash does not cover style attributes, and nothing is loaded.
     expect(html).not.toMatch(/\sstyle=|<script|\ssrc=|@import|url\(/);
-    expect([...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => href!.slice(0, 8))).toEqual(["data:ima", "/status/"]);
+    expect([...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => href!.slice(0, 8))).toEqual(["data:ima", "/status/", "https://"]);
+    expect(html.split("<a ")).toHaveLength(2);
+    expect(html).toContain(FOOTER_LINK);
     expect(Object.fromEntries(response.headers)).toMatchObject({
       "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=30", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY",
     });
