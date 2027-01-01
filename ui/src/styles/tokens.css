@@ -106,6 +106,20 @@
   }
 }
 
+/*
+ * Installed on an iPhone (the @supports is true only in iOS's WebKit), the inset at the top comes out smaller than
+ * the status bar is on some iOS versions, about 20px or 0 where it is 59, and the header lay under the clock,
+ * blurred (docs/cloudflare-notes.md, "Installable panel"). So it is at least 59px there, the height on a phone with
+ * a Dynamic Island. Upright only: on its side a phone has no bar at the top.
+ */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) and (orientation: portrait) and (max-width: 640px) {
+    :root {
+      --safe-t: max(env(safe-area-inset-top, 0px), 59px);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur: 0ms;

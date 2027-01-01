@@ -305,8 +305,11 @@ reproduce the RFC 8291 example byte for byte and decrypt what is sent. NOT PROVE
   tab's icon nor the Home Screen icon of an iPhone showed. Whatever fetches them does so without the Access session and
   gets the sign-in redirect. They are served at `/icons/` to anyone (`src/public/icons.ts`). NOT PROVEN on a device yet.
 - **Under the status bar of an installed iPhone app the page shows through, blurred** (owner, 2026-12-30), with
-  `viewport-fit=cover`. A fixed strip of the page's ground, `env(safe-area-inset-top)` high, covers it (`layout.css`).
-  NOT PROVEN on a device yet.
+  `viewport-fit=cover`. A fixed strip of the page's ground, `env(safe-area-inset-top)` high, covers what scrolls there (`layout.css`). It was
+  not the cause: a screenshot showed the header itself under the clock, about 20px down where the bar is 59px, so
+  `env(safe-area-inset-top)` is too small in the installed app. WebKit bugs 301994, 313800 and 336512 report it as 0 or
+  otherwise wrong in Home Screen apps on several iOS 26 versions (read 2026-12-30, search results only). `tokens.css`
+  now takes at least 59px there. NOT PROVEN on a device yet.
 - **Unproven: `pushsubscriptionchange` after the Access session has ended.** The worker cannot sign in, so the new
   subscription is lost until the panel is opened, where the device then shows as off.
 

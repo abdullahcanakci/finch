@@ -259,7 +259,7 @@ docs/              notes for developers
   `/admin/`: a new one goes in `ICONS` (`src/public/icons.ts`), and the page's two icon links are added by
   `ui/vite.config.ts`, because Vite would put `/admin/` in front of them in `index.html`.
 - `body::before` (`layout.css`) covers the status bar of an installed phone with the page's ground, so that nothing
-  scrolls through it. What is fixed at the top goes over it (`z-index` above 25) or starts below `--safe-t`.
+  scrolls through it. `--safe-t` is at least 59px in the installed app on an iPhone, where iOS may report less. What is fixed at the top goes over it (`z-index` above 25) or starts below `--safe-t`.
 - Tests run in jsdom against a fake API (`ui/test/utils.tsx`), through the whole panel and by what is on the
   screen. Layout is not tested there: look at it in `npm run dev`, at 1280 and 390 pixels.
 
